@@ -1,0 +1,516 @@
+{
+  "generated_at": "2026-12-06 19:40:32",
+  "timing_s": 3.52,
+  "stage_timing_s": {
+    "load": 0.04,
+    "standardize_filter": 0.02,
+    "clean": 0.04,
+    "analyze": 0.06,
+    "static_plots": 1.65,
+    "animations": 1.66
+  },
+  "source": "Crop_recommendation.csv",
+  "summary": {
+    "rows_loaded": 2200,
+    "conversion_failures": 0,
+    "missing_removed": 0,
+    "duplicates_removed": 0,
+    "invalid_removed": 0,
+    "N_P_undefined": 0,
+    "N_K_undefined": 0,
+    "P_K_undefined": 0,
+    "final_rows": 1700
+  },
+  "log": [
+    {
+      "stage": "Load",
+      "detail": "Read 2200 rows; all required columns present: N, P, K, temperature, humidity, ph, rainfall, label."
+    },
+    {
+      "stage": "Standardize",
+      "detail": "Numeric conversion failures (set to NaN): 0. Crop labels trimmed and lower-cased. No unit conversion was needed."
+    },
+    {
+      "stage": "Filter",
+      "detail": "Kept rows whose crop label is in the Pulses or Fruit crops lists: 1700 of 2200 rows retained, 500 excluded. Applied after standardizing and before cleaning."
+    },
+    {
+      "stage": "Clean",
+      "detail": "Rows with missing values removed (listwise): 0. Exact duplicate rows removed: 0. Physically invalid rows removed (negative N/P/K/rainfall, pH outside 0-14, humidity outside 0-100): 0. Ratios with a zero/invalid denominator are set to NaN, never 0. Outliers (1.5xIQR within each group) are flagged but kept. Final rows: 1700."
+    }
+  ],
+  "group_sizes": {
+    "Pulses": 700,
+    "Fruit crops": 1000
+  },
+  "crops": {
+    "Pulses": [
+      "chickpea",
+      "kidneybeans",
+      "pigeonpeas",
+      "mothbeans",
+      "mungbean",
+      "blackgram",
+      "lentil"
+    ],
+    "Fruit crops": [
+      "pomegranate",
+      "banana",
+      "mango",
+      "grapes",
+      "watermelon",
+      "muskmelon",
+      "apple",
+      "orange",
+      "papaya",
+      "coconut"
+    ]
+  },
+  "ddof": 1,
+  "findings": {
+    "fig1": "Question: do N, P and K differ between pulses and fruit crops? N: mean 26.1 (Pulses) vs 47.4 (Fruit crops), higher in Fruit crops; P: mean 62.0 (Pulses) vs 52.2 (Fruit crops), higher in Pulses; K: mean 28.4 (Pulses) vs 71.1 (Fruit crops), higher in Fruit crops. The differences describe this sample only and do not establish optimal fertilizer rates.",
+    "fig2": "Question: which measured variables move together? The strongest pairwise Pearson correlation is K vs P (r = 0.74, strong). Pearson measures linear association only; it does not show causation.",
+    "fig3": "Question: how is the N:K ratio spread? Median 1.05 (Pulses) vs 0.96 (Fruit crops); skewness 0.92 vs 1.01. IQR-rule outliers: 17 vs 7. N:K is a derived index, not a measured value.",
+    "anim1": "Frame variable: crop (category frames, not time). Each frame shows mean N, P, K +/- SD (reported index units) for one crop; 7 pulses then 10 fruit crops. The y-axis is fixed so bar heights are comparable.",
+    "anim2": "Frame variable: cumulative number of observations after a seeded shuffle (seed 42); the data have no timestamp, so frames are not chronological. It shows how the two groups separate in the N-K plane as the sample grows."
+  },
+  "table_overall": [
+    {
+      "variable": "N",
+      "mean": 38.654,
+      "median": 30.0,
+      "std": 32.018,
+      "variance": 1025.168,
+      "skewness": 1.129,
+      "iqr": 31.0,
+      "range": 120.0,
+      "count": 1700,
+      "outliers": 0
+    },
+    {
+      "variable": "P",
+      "mean": 56.242,
+      "median": 57.0,
+      "std": 36.59,
+      "variance": 1338.797,
+      "skewness": 0.75,
+      "iqr": 48.25,
+      "range": 140.0,
+      "count": 1700,
+      "outliers": 0
+    },
+    {
+      "variable": "K",
+      "mean": 53.537,
+      "median": 33.0,
+      "std": 56.261,
+      "variance": 3165.324,
+      "skewness": 1.972,
+      "iqr": 32.0,
+      "range": 200.0,
+      "count": 1700,
+      "outliers": 300
+    },
+    {
+      "variable": "N_P",
+      "mean": 1.526,
+      "median": 0.583,
+      "std": 2.848,
+      "variance": 8.111,
+      "skewness": 4.089,
+      "iqr": 0.945,
+      "range": 23.8,
+      "count": 1700,
+      "outliers": 87
+    },
+    {
+      "variable": "N_K",
+      "mean": 1.126,
+      "median": 1.0,
+      "std": 0.873,
+      "variance": 0.762,
+      "skewness": 0.995,
+      "iqr": 1.391,
+      "range": 6.667,
+      "count": 1700,
+      "outliers": 24
+    },
+    {
+      "variable": "P_K",
+      "mean": 1.671,
+      "median": 1.146,
+      "std": 1.293,
+      "variance": 1.673,
+      "skewness": 0.783,
+      "iqr": 2.086,
+      "range": 5.909,
+      "count": 1700,
+      "outliers": 33
+    }
+  ],
+  "table_groups": [
+    {
+      "group": "Pulses",
+      "variable": "N",
+      "mean": 26.113,
+      "median": 26.0,
+      "std": 14.72,
+      "variance": 216.667,
+      "skewness": 0.26,
+      "iqr": 22.0,
+      "range": 60.0,
+      "count": 700,
+      "outliers": 0
+    },
+    {
+      "group": "Pulses",
+      "variable": "P",
+      "mean": 62.026,
+      "median": 63.0,
+      "std": 11.759,
+      "variance": 138.271,
+      "skewness": -0.482,
+      "iqr": 16.0,
+      "range": 45.0,
+      "count": 700,
+      "outliers": 0
+    },
+    {
+      "group": "Pulses",
+      "variable": "K",
+      "mean": 28.43,
+      "median": 21.0,
+      "std": 21.261,
+      "variance": 452.037,
+      "skewness": 1.98,
+      "iqr": 6.0,
+      "range": 70.0,
+      "count": 700,
+      "outliers": 100
+    },
+    {
+      "group": "Pulses",
+      "variable": "N_P",
+      "mean": 0.432,
+      "median": 0.42,
+      "std": 0.248,
+      "variance": 0.061,
+      "skewness": 0.288,
+      "iqr": 0.356,
+      "range": 1.083,
+      "count": 700,
+      "outliers": 0
+    },
+    {
+      "group": "Pulses",
+      "variable": "N_K",
+      "mean": 1.134,
+      "median": 1.048,
+      "std": 0.772,
+      "variance": 0.596,
+      "skewness": 0.921,
+      "iqr": 1.08,
+      "range": 3.867,
+      "count": 700,
+      "outliers": 17
+    },
+    {
+      "group": "Pulses",
+      "variable": "P_K",
+      "mean": 2.828,
+      "median": 2.92,
+      "std": 1.112,
+      "variance": 1.238,
+      "skewness": -0.278,
+      "iqr": 1.381,
+      "range": 4.675,
+      "count": 700,
+      "outliers": 0
+    },
+    {
+      "group": "Fruit crops",
+      "variable": "N",
+      "mean": 47.433,
+      "median": 34.0,
+      "std": 37.477,
+      "variance": 1404.548,
+      "skewness": 0.605,
+      "iqr": 68.0,
+      "range": 120.0,
+      "count": 1000,
+      "outliers": 0
+    },
+    {
+      "group": "Fruit crops",
+      "variable": "P",
+      "mean": 52.194,
+      "median": 28.0,
+      "std": 46.263,
+      "variance": 2140.303,
+      "skewness": 0.882,
+      "iqr": 64.0,
+      "range": 140.0,
+      "count": 1000,
+      "outliers": 0
+    },
+    {
+      "group": "Fruit crops",
+      "variable": "K",
+      "mean": 71.112,
+      "median": 47.0,
+      "std": 65.697,
+      "variance": 4316.094,
+      "skewness": 1.36,
+      "iqr": 21.0,
+      "range": 200.0,
+      "count": 1000,
+      "outliers": 200
+    },
+    {
+      "group": "Fruit crops",
+      "variable": "N_P",
+      "mean": 2.292,
+      "median": 1.051,
+      "std": 3.511,
+      "variance": 12.325,
+      "skewness": 3.073,
+      "iqr": 2.414,
+      "range": 23.8,
+      "count": 1000,
+      "outliers": 87
+    },
+    {
+      "group": "Fruit crops",
+      "variable": "N_K",
+      "mean": 1.12,
+      "median": 0.959,
+      "std": 0.938,
+      "variance": 0.879,
+      "skewness": 1.013,
+      "iqr": 1.69,
+      "range": 6.667,
+      "count": 1000,
+      "outliers": 7
+    },
+    {
+      "group": "Fruit crops",
+      "variable": "P_K",
+      "mean": 0.862,
+      "median": 0.682,
+      "std": 0.621,
+      "variance": 0.386,
+      "skewness": 2.202,
+      "iqr": 0.676,
+      "range": 5.909,
+      "count": 1000,
+      "outliers": 33
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "N vs P",
+      "scope": "All",
+      "pearson": -0.171,
+      "spearman": -0.056,
+      "n": 1700
+    },
+    {
+      "pair": "N vs P",
+      "scope": "Pulses",
+      "pearson": 0.122,
+      "spearman": 0.105,
+      "n": 700
+    },
+    {
+      "pair": "N vs P",
+      "scope": "Fruit crops",
+      "pearson": -0.155,
+      "spearman": -0.063,
+      "n": 1000
+    },
+    {
+      "pair": "N vs K",
+      "scope": "All",
+      "pearson": -0.019,
+      "spearman": 0.341,
+      "n": 1700
+    },
+    {
+      "pair": "N vs K",
+      "scope": "Pulses",
+      "pearson": 0.373,
+      "spearman": 0.171,
+      "n": 700
+    },
+    {
+      "pair": "N vs K",
+      "scope": "Fruit crops",
+      "pearson": -0.21,
+      "spearman": 0.269,
+      "n": 1000
+    },
+    {
+      "pair": "P vs K",
+      "scope": "All",
+      "pearson": 0.74,
+      "spearman": 0.285,
+      "n": 1700
+    },
+    {
+      "pair": "P vs K",
+      "scope": "Pulses",
+      "pearson": 0.192,
+      "spearman": 0.08,
+      "n": 700
+    },
+    {
+      "pair": "P vs K",
+      "scope": "Fruit crops",
+      "pearson": 0.899,
+      "spearman": 0.651,
+      "n": 1000
+    }
+  ],
+  "preview": [
+    {
+      "N": 40,
+      "P": 72,
+      "K": 77,
+      "temperature": 17.025,
+      "humidity": 16.989,
+      "ph": 7.486,
+      "rainfall": 88.551,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.556,
+      "N_K": 0.519,
+      "P_K": 0.935
+    },
+    {
+      "N": 23,
+      "P": 72,
+      "K": 84,
+      "temperature": 19.021,
+      "humidity": 17.132,
+      "ph": 6.92,
+      "rainfall": 79.927,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.319,
+      "N_K": 0.274,
+      "P_K": 0.857
+    },
+    {
+      "N": 39,
+      "P": 58,
+      "K": 85,
+      "temperature": 17.888,
+      "humidity": 15.406,
+      "ph": 5.997,
+      "rainfall": 68.549,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.672,
+      "N_K": 0.459,
+      "P_K": 0.682
+    },
+    {
+      "N": 22,
+      "P": 72,
+      "K": 85,
+      "temperature": 18.868,
+      "humidity": 15.658,
+      "ph": 6.391,
+      "rainfall": 88.51,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.306,
+      "N_K": 0.259,
+      "P_K": 0.847
+    },
+    {
+      "N": 36,
+      "P": 67,
+      "K": 77,
+      "temperature": 18.37,
+      "humidity": 19.564,
+      "ph": 7.153,
+      "rainfall": 79.264,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.537,
+      "N_K": 0.468,
+      "P_K": 0.87
+    },
+    {
+      "N": 32,
+      "P": 73,
+      "K": 81,
+      "temperature": 20.451,
+      "humidity": 15.403,
+      "ph": 5.989,
+      "rainfall": 92.684,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.438,
+      "N_K": 0.395,
+      "P_K": 0.901
+    },
+    {
+      "N": 58,
+      "P": 70,
+      "K": 84,
+      "temperature": 20.654,
+      "humidity": 16.608,
+      "ph": 6.231,
+      "rainfall": 74.663,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.829,
+      "N_K": 0.69,
+      "P_K": 0.833
+    },
+    {
+      "N": 59,
+      "P": 70,
+      "K": 84,
+      "temperature": 17.335,
+      "humidity": 18.749,
+      "ph": 7.551,
+      "rainfall": 82.617,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.843,
+      "N_K": 0.702,
+      "P_K": 0.833
+    },
+    {
+      "N": 42,
+      "P": 62,
+      "K": 75,
+      "temperature": 18.179,
+      "humidity": 18.904,
+      "ph": 7.011,
+      "rainfall": 81.85,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.677,
+      "N_K": 0.56,
+      "P_K": 0.827
+    },
+    {
+      "N": 28,
+      "P": 74,
+      "K": 81,
+      "temperature": 18.013,
+      "humidity": 18.31,
+      "ph": 8.754,
+      "rainfall": 81.986,
+      "label": "chickpea",
+      "group": "Pulses",
+      "N_P": 0.378,
+      "N_K": 0.346,
+      "P_K": 0.914
+    }
+  ]
+}

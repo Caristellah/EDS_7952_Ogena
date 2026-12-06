@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<h1>About / Methodology</h1>
+<h2>Purpose</h2>
+<p>{{ config.TOPIC_ID }}: {{ config.TOPIC_PROBLEM }} The application runs a reproducible Python pipeline and presents the results to signed-in users.</p>
+<h2>Dataset</h2>
+<p>Crop Recommendation Dataset (Atharva Ingle, Kaggle), 2,200 rows, 22 crops. It appears to be a compiled or curated dataset, so findings describe this dataset only. N, P and K are a reported nutrient index; the provider does not state units. Check the license on the Kaggle page.</p>
+<h2>Processing steps</h2>
+<ol><li>Load and verify columns</li><li>Standardize numeric fields</li><li>Filter to Pulses and Fruit crops</li><li>Clean (missing, duplicates, invalid values, undefined ratios)</li><li>Analyze with NumPy</li><li>Visualize (3 static graphs, 2 animations)</li><li>Present in protected pages</li><li>Export tables, plots and animations</li></ol>
+<h2>Calculation conventions</h2>
+<ul>
+<li>Variance and SD are sample statistics (ddof = 1).</li>
+<li>Skewness is the moment coefficient m3 / m2^1.5.</li>
+<li>Ratios: N:P = N/P, N:K = N/K, P:K = P/K; a zero or invalid denominator gives NaN.</li>
+<li>Outliers: values outside Q1 - 1.5 IQR or Q3 + 1.5 IQR within each group; flagged, not removed.</li>
+<li>Correlation: Pearson, with Spearman as a robustness check; not computed for constant variables.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>No timestamps, so animations use crop and cumulative-observation frames, not time.</li>
+<li>Associations are not causation and do not establish optimal fertilizer rates.</li>
+<li>Derived ratios are not measured values.</li>
+<li>The crop classes are balanced by construction, so group sizes do not reflect real planting areas.</li>
+</ul>
+<h2>Relationship to the paper</h2>
+<p>The IEEE paper reports the same subset, definitions and numbers shown on the dashboard.</p>
+{% endblock %}

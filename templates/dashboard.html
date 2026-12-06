@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "macros.html" import stat_table %}
+{% block title %}Research Dashboard{% endblock %}
+{% block content %}
+<h1 class="fade-up">Research Dashboard</h1>
+<p class="muted">{{ config.TOPIC_ID }}: {{ config.PROJECT_TITLE }}. Signed in as {{ current_user.email }}.</p>
+
+<form method="post" action="{{ url_for('run_analysis') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn" type="submit">Run Analysis</button>
+</form>
+
+{% if not r %}
+<p class="notice">No results yet. Put <code>Crop_recommendation.csv</code> in the <code>data/</code> folder, then press <strong>Run Analysis</strong>.</p>
+{% else %}
+
+<div class="cards">
+  <div class="card"><span>Dataset</span><strong>{{ r['source'] }} (Kaggle)</strong></div>
+  <div class="card"><span>Subset</span><strong>Pulses + Fruit crops</strong></div>
+  <div class="card"><span>Observations analyzed</span><strong>{{ r['summary']['final_rows'] }}</strong></div>
+  <div class="card"><span>Group sizes</span><strong>
+    {% for g, n in r['group_sizes'].items() %}
+      {{ g }}: {{ n }}{% if not loop.last %} | {% endif %}
+    {% endfor %}
+  </strong></div>
+  <div class="card"><span>Last run</span><strong>{{ r['generated_at'] }} ({{ r['timing_s'] }} s)</strong></div>
+</div>
+
+<h2>Descriptive statistics</h2>
+{{ stat_table(r['table_overall']) }}
+<p class="muted">Sample variance and SD (ddof = {{ r['ddof'] }}). N, P, K are the dataset's reported nutrient index (units not specified by the provider). Ratios are dimensionless and derived. Outliers use the 1.5xIQR rule within each group and are flagged, not removed.</p>
+
+<h2>Static graphs</h2>
+
+<figure class="panel">
+  <img src="{{ url_for('output_file', folder='static', filename='fig1_boxplot_npk.png') }}" alt="Boxplot of N, P, K by crop class">
+  <figcaption>{{ r['findings']['fig1'] }}</figcaption>
+</figure>
+
+<figure class="panel">
+  <img src="{{ url_for('output_file', folder='static', filename='fig2_corr_heatmap.png') }}" alt="Correlation heatmap">
+  <figcaption>{{ r['findings']['fig2'] }}</figcaption>
+</figure>
+
+<figure class="panel">
+  <img src="{{ url_for('output_file', folder='static', filename='fig3_hist_nk_ratio.png') }}" alt="Histogram of the N:K ratio">
+  <figcaption>{{ r['findings']['fig3'] }}</figcaption>
+</figure>
+
+<h2>Data animations (use Play / Pause)</h2>
+
+<div class="panel">
+  <iframe class="anim" title="Animation 1" src="{{ url_for('output_file', folder='animations', filename='anim1_crop_npk.html') }}"></iframe>
+  <p>{{ r['findings']['anim1'] }}</p>
+</div>
+
+<div class="panel">
+  <iframe class="anim" title="Animation 2" src="{{ url_for('output_file', folder='animations', filename='anim2_cumulative_nk.html') }}"></iframe>
+  <p>{{ r['findings']['anim2'] }}</p>
+</div>
+
+{% endif %}
+{% endblock %}

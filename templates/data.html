@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stat_table %}
+{% block title %}Dataset and Analysis{% endblock %}
+{% block content %}
+<h1 class="fade-up">Dataset and Analysis View</h1>
+{% if not r %}
+<p class="notice">No results yet. Run the analysis from the <a href="{{ url_for('dashboard') }}">dashboard</a>.</p>
+{% else %}
+<h2>Approved unique filter</h2>
+<p>Keep rows whose crop label is in one of two groups:</p>
+<ul>{% for g, crops in r['crops'].items() %}<li><strong>{{ g }}</strong> (n = {{ r['group_sizes'][g] }}): {{ crops|join(', ') }}</li>{% endfor %}</ul>
+
+<h2>Cleaning summary</h2>
+<div class="table-wrap"><table class="tbl"><tbody>
+<tr><td>Rows loaded</td><td>{{ r['summary']['rows_loaded'] }}</td></tr>
+<tr><td>Numeric conversion failures</td><td>{{ r['summary']['conversion_failures'] }}</td></tr>
+<tr><td>Missing-value rows removed</td><td>{{ r['summary']['missing_removed'] }}</td></tr>
+<tr><td>Duplicate rows removed</td><td>{{ r['summary']['duplicates_removed'] }}</td></tr>
+<tr><td>Invalid rows removed</td><td>{{ r['summary']['invalid_removed'] }}</td></tr>
+<tr><td>Undefined ratios (N:P / N:K / P:K)</td><td>{{ r['summary']['N_P_undefined'] }} / {{ r['summary']['N_K_undefined'] }} / {{ r['summary']['P_K_undefined'] }}</td></tr>
+<tr><td><strong>Final rows</strong></td><td><strong>{{ r['summary']['final_rows'] }}</strong></td></tr>
+</tbody></table></div>
+
+<h2>Pipeline log</h2>
+<ol>{% for s in r['log'] %}<li><strong>{{ s['stage'] }}:</strong> {{ s['detail'] }}</li>{% endfor %}</ol>
+
+<h2>Cleaned-data preview (first 10 rows)</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr>
+{% for col in r['preview'][0] %}<th>{{ col }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in r['preview'] %}<tr>{% for col in r['preview'][0] %}<td>{{ row[col] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+
+<h2>Comparison groups</h2>
+{{ stat_table(r['table_groups'], grouped=True) }}
+
+<h2>Correlations (N, P, K)</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Pair</th><th>Scope</th><th>n</th><th>Pearson r</th><th>Spearman rho</th></tr></thead><tbody>
+{% for p in r['pairs'] %}<tr><td>{{ p['pair'] }}</td><td>{{ p['scope'] }}</td><td>{{ p['n'] }}</td><td>{{ p['pearson'] }}</td><td>{{ p['spearman'] }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="muted">A blank value means the coefficient could not be computed (constant variable or fewer than 3 pairs); it is never replaced by 0.</p>
+
+<h2>Downloads</h2>
+<ul>
+{% for f in ['stats_overall.csv','stats_groups.csv','correlations.csv','cleaning_summary.csv'] %}
+<li><a href="{{ url_for('output_file', folder='tables', filename=f) }}">{{ f }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

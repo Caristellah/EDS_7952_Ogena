@@ -1,0 +1,10 @@
+pair,scope,pearson,spearman,n
+N vs P,All,-0.171,-0.056,1700
+N vs P,Pulses,0.122,0.105,700
+N vs P,Fruit crops,-0.155,-0.063,1000
+N vs K,All,-0.019,0.341,1700
+N vs K,Pulses,0.373,0.171,700
+N vs K,Fruit crops,-0.21,0.269,1000
+P vs K,All,0.74,0.285,1700
+P vs K,Pulses,0.192,0.08,700
+P vs K,Fruit crops,0.899,0.651,1000

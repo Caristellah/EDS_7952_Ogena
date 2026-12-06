@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Signed Out{% endblock %}
+{% block body_class %}auth-bg{% endblock %}
+{% block content %}
+<div class="particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="auth-card fade-up center">
+  <svg class="check" viewBox="0 0 52 52" width="90" height="90">
+    <circle class="check-circle" cx="26" cy="26" r="24" fill="none"/>
+    <path class="check-mark" fill="none" d="M14 27l8 8 16-17"/>
+  </svg>
+  <h2>You have been signed out</h2>
+  <p class="muted">Your session has ended. Protected pages now require authentication.</p>
+  <a class="btn" href="{{ url_for('login') }}">Back to Sign In</a>
+</div>
+{% endblock %}

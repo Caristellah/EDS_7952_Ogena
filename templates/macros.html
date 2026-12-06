@@ -1,0 +1,14 @@
+{% macro stat_table(rows, grouped=False) %}
+<div class="table-wrap"><table class="tbl">
+<thead><tr>{% if grouped %}<th>Group</th>{% endif %}
+<th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>Variance</th>
+<th>Skew</th><th>IQR</th><th>Range</th><th>Outliers</th></tr></thead>
+<tbody>
+{% for x in rows %}
+<tr>{% if grouped %}<td>{{ x['group'] }}</td>{% endif %}
+<td>{{ x['variable'] }}</td><td>{{ x['count'] }}</td><td>{{ x['mean'] }}</td><td>{{ x['median'] }}</td>
+<td>{{ x['std'] }}</td><td>{{ x['variance'] }}</td><td>{{ x['skewness'] }}</td>
+<td>{{ x['iqr'] }}</td><td>{{ x['range'] }}</td><td>{{ x['outliers'] }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endmacro %}

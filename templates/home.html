@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero fade-up">
+  <p class="badge">Topic ID: {{ config.TOPIC_ID }}</p>
+  <h1>{{ config.PROJECT_TITLE }}</h1>
+  <p>{{ config.TOPIC_PROBLEM }}</p>
+  <p>This application loads an approved engineering dataset, applies a documented filter and
+     cleaning pipeline, and presents statistics, graphs and animations in a protected dashboard.</p>
+  <a class="btn" href="{{ url_for('login') }}">Sign in to dashboard</a>
+  <a class="btn ghost" href="{{ url_for('register') }}">Create account</a>
+</section>
+{% endblock %}
